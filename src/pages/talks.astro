@@ -1,8 +1,6 @@
-import Route from '@ember/routing/route';
-
-export default class TalksRoute extends Route {
-  model() {
-    return [
+---
+import Layout from '../layouts/Layout.astro';
+const talks = [
       {
         title: 'Accessibility is Reach',
         img: '/assets/images/a11y-is-reach.png',
@@ -59,6 +57,34 @@ export default class TalksRoute extends Route {
         desc: 'A talk about the challenges of accessibility in Ember.js, and how Ember is well positioned to solve these issues.',
         conf: 'EmberConf',
       },
-    ];
-  }
-}
+    ]
+---
+<Layout title="Melanie Sumner's Talks | Melanie Sumner, Chicago-based Accessibility Engineer, Speaker, Author">
+
+
+<article class="article--talks">
+    <h1>Talks</h1>
+    <p>
+        Advocacy is a big part of accessibility; I quickly came to realize that if I wanted to effectively affect change, I would need to be willing to put ideas out there, in public.
+        So, I decided to get over myself (stagefright, ego, "oh my god does my voice really sound like that??" etc.) and started giving talks.
+        Here is a selection of the talks I've given.
+    </p>
+     <div class="cards">
+        <ul>
+            {talks.map((talk) => (
+                <li class="card card--talk">
+                    <div class="img">
+                        <img src={talk.img} alt="" role="presentation">
+                    </div>
+                    <div class="text">
+                        <h2><a href={talk.url}>{talk.title}</a></h2>
+                        <p>{talk.desc}</p>
+                        <small>Given at {talk.conf}</small>
+                    </div>
+                </li>
+            ))}
+        </ul>
+    </div>
+    <p>Interested in having me speak at your event? Email melsumner at fastmail dot com for more information.</p>
+</article>
+</Layout>
