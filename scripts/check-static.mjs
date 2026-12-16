@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
 const pages = [
-  ['index.html', 'Melanie Sumner, Chicago-based Accessibility Engineer, Global Speaker, and Author', 'My goal: make it easier to build accessible websites.', ['Toggle', 'AI Mode']],
+  ['index.html', 'Melanie Sumner, Chicago-based Accessibility Engineer, Global Speaker, and Author', null, ['accessibility, design systems, web standards, and developer experience.']],
   ['projects/index.html', 'Projects', 'Projects', ['A11y Automation Tracker', 'Please Fund A11y']],
   ['talks/index.html', 'Melanie Sumner&#39;s Talks', 'Talks', ['Accessibility is Reach', 'Ambitious For All']],
   ['resume/index.html', 'Melanie Sumner&#39;s Resume', 'Work Experience', ['Senior Design Systems Engineer', 'United States Navy']],
@@ -11,9 +11,16 @@ const pages = [
 for (const [file, title, heading, content] of pages) {
   const html = await readFile(new URL(`../dist/${file}`, import.meta.url), 'utf8');
   assert.ok(html.includes(`<title>${title}`), `${file} has the wrong title`);
-  assert.match(html, new RegExp(`<h1(?:\\s[^>]*)?>${heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h1>`), `${file} has the wrong heading`);
+  assert.match(html, /<h1(?:\s[^>]*)?>Melanie Sumner<\/h1>/, `${file} has the wrong h1`);
+  if (heading) {
+    assert.match(html, new RegExp(`<h2(?:\\s[^>]*)?>${heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h2>`), `${file} has the wrong page heading`);
+  }
+  assert.doesNotMatch(html, /AI Mode/, `${file} still mentions AI Mode`);
   for (const text of ['Skip to main content', 'id="main"', ...content]) {
     assert.ok(html.includes(text), `${file} is missing ${text}`);
+  }
+  for (const [path, label] of [['/', 'Home'], ['/projects', 'Projects'], ['/talks', 'Talks'], ['/resume', 'Resume']]) {
+    assert.ok(html.includes(`href="${path}">${label}</a>`), `${file} is missing the ${label} navigation link`);
   }
   console.log(`Checked ${file}`);
 }

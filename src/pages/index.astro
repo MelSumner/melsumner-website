@@ -1,58 +1,51 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
 ---
+
 <Layout title="Melanie Sumner, Chicago-based Accessibility Engineer, Global Speaker, and Author">
   <article class="article--mycontent">
-    <h1 class="intro">My goal: make it easier to build accessible websites.</h1>
-    <section id="personal-mode" class="mode--mel">
-  <p>Bringing a reasonable approach to web development through Continuous Accessibility.</p>
-  <p>
-    I really, really care about digital accessibility. I care about making it happen. I care about it being easier for designers and developers to implement. I care about executives being able to understand it more easily. I care about it so much, it's my life's work.
-  </p>
-  <p>
-    While I may not have originally coined the phrase <a href="https://continuousaccessibility.com">Continuous Accessibility</a>, I am the person who revived the idea (I thought it was new, just goes to show!) with my talk on the topic and the subsequent paper about it. I also own the copyright for it in the United States.
-  </p>
-  <p>I'm a disabled, decorated military veteran, a woman in tech, and my area of expertise is digital accessibility. There are like...five, maybe ten humans who fit this profile. I get recruited a lot because of this, but I have been creating for the web for over 25 years, so if you are just interested in me because you want me to be your token woman/veteran/accessibility advocate to trot out on...well, all <i>those</i> days, I probably will be able to tell that from your recruiting messages.</p>
-  <p>I think the tech industry has a lot to answer for, especially JavaScript Frameworks. I'm not even joking, I think they are the worst thing that has ever happened to the web. No one bothered creating these things with accessibility in mind, <i>nevermind</i> learning how to use markup correctly, so we're left with this tedious pile of technical debt...forever. I love you, but do better.</p>
-  <p>
-    Anyway, if you really want to get to know me through my work, why not check out my <a href="https://github.com/melsumner">GitHub profile</a> and <a href="/talks">talks</a>? That will give you a better idea of who I am and the work I do than any introduction I could write myself. If you look through that and still want to talk, then come find me. I'm just Melanie from the internet.
-  </p>
-</section>
-    <section id="ai-mode" hidden class="mode--man">
-    <p>Empowering Digital Inclusion: Bridging the Gap with Accessibility, Valor, and Global Insight</p>
-
-    <p>Welcome to my corner of the web. I'm Melanie Sumner, a decorated and disabled military veteran, as well as a seasoned engineer and a trailblazer in the realm of digital accessibility. I'm the visionary behind the groundbreaking concept of <a href="https://continuousaccessibility.com">Continuous Accessibility</a>.</p>
-
-    <p>My journey into this transformative field is a testament to my enduring commitment to technical excellence and my unshakeable belief in the power of technology to foster inclusivity.</p>
-
-    <p>Throughout my career, I’ve not only championed digital accessibility but also provided technical leadership that has reshaped the way we approach inclusive design. My expertise lies in harnessing the capabilities of technology to bridge gaps and empower individuals of all abilities, ensuring they have equal access to digital platforms.</p>
-
-    <p>My primary goal is to make it easier for engineers to build accessible websites. I understand the challenges that developers face in this ever-evolving digital landscape, and I’m dedicated to providing the tools and knowledge needed to simplify the process.</p>
-
-    <p>My story is one of technical innovation and unwavering dedication. I’ve dedicated my professional life to pushing the boundaries of what’s achievable in digital accessibility. Through <a href="https://continuousaccessibility.com">Continuous Accessibility</a>, I’ve redefined the technical landscape, sparking a paradigm shift that has reverberated throughout the tech industry.</p>
-
-    <p>Join me on this journey as we explore the pivotal technical milestones of my career, the transformative impact of <a href="https://continuousaccessibility.com">Continuous Accessibility</a>, and the enduring legacy of my technical leadership in shaping a more inclusive digital world. My goal is to inspire and educate, demonstrating the profound influence that one person’s technical expertise and leadership can have in breaking down barriers, and forging a brighter, more accessible future for all.</p>
-  </section>
-    <div class="article__footer">
-      <button type="button" class="mode-toggle" aria-pressed="false" aria-labelledby="switch-mode">
-        <span aria-hidden="true"></span>
-      </button>
-      <span id="switch-mode">Toggle <i>AI Mode</i>*</span>
-    </div>
+    <section class="home-copy">
+      <p>
+        I'm a software engineer with a particular interest in the intersection of
+        accessibility, design systems, web standards, and developer experience.
+        I'm drawn to complex technical problems, especially those that require us
+        to rethink our assumptions about how software is designed and built. I
+        enjoy understanding not just how things work, but why they work the way
+        they do, and whether we could make them work better.
+      </p>
+      <p>
+        Much of my professional experience has centered on making digital
+        accessibility a sustainable part of software engineering. I believe
+        accessibility is a technical problem with technical solutions, and I'm
+        particularly interested in how we can create systems, tools, and processes
+        that make accessible software the natural outcome of good engineering
+        practices. This philosophy led me to develop Continuous Accessibility®,
+        an approach to integrating accessibility throughout the software development
+        lifecycle.
+      </p>
+      <p>
+        My work has taken me across a variety of disciplines, including front-end
+        engineering, design system architecture, open-source software, technical
+        standards development, and engineering strategy. I've contributed to
+        international web standards through the W3C, served on the Ember.js core
+        team, and had the opportunity to speak at conferences around the world. More
+        recently, I've been exploring how artificial intelligence and developer
+        tooling can help us address some of the more persistent challenges in
+        accessibility engineering.
+      </p>
+      <p>
+        At heart, I'm a curious person who enjoys making sense of complicated things
+        and sharing what I've learned along the way. I value thoughtful engineering,
+        intellectual curiosity, precision in language, and the kind of collaboration
+        that leaves everyone with a better understanding of the problem. Some of my
+        favorite professional experiences have come from asking questions that others
+        hadn't thought to ask—or finding that the answers were far more interesting
+        than I had anticipated.
+      </p>
+      <p>
+        Ultimately, I'm interested in leaving the web better than I found it, both
+        for the people who use it and for the people who build it.
+      </p>
+    </section>
   </article>
-  <script>
-    const button = document.querySelector('.mode-toggle');
-    const personal = document.querySelector('#personal-mode');
-    const ai = document.querySelector('#ai-mode');
-    if (!(button instanceof HTMLButtonElement) || !(personal instanceof HTMLElement) || !(ai instanceof HTMLElement)) {
-      throw new Error('Home mode controls are missing');
-    }
-    let pressed = false;
-    button.addEventListener('click', () => {
-      pressed = !pressed;
-      button.setAttribute('aria-pressed', String(pressed));
-      personal.hidden = pressed;
-      ai.hidden = !pressed;
-    });
-  </script>
 </Layout>
