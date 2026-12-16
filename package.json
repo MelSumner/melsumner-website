@@ -14,7 +14,7 @@
   "dependencies": {
     "astro": "^5.16.0"
   },
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": "18.20.8 || ^20.3.0 || >=22.0.0"
   }
