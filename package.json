@@ -17,5 +17,8 @@
   "packageManager": "pnpm@12.16.1",
   "engines": {
     "node": "18.20.8 || ^20.3.0 || >=22.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }
