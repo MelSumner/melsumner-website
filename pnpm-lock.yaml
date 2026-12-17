@@ -167,7 +167,7 @@ importers:
   .:
     dependencies:
       astro:
-        specifier: ^7.0.0
+        specifier: 7.5.2
         version: 7.5.2(esbuild@0.27.7)(yaml@2.9.1)
 
 packages:
