@@ -26,7 +26,7 @@ for (const [file, title, heading, content] of pages) {
       'home page keyboard sentence is missing a space before the link',
     );
   }
-  for (const [path, label] of [['/', 'Home'], ['/projects', 'Projects'], ['/talks', 'Talks'], ['/resume', 'Resume']]) {
+  for (const [path, label] of [['/', 'home'], ['/projects', 'projects'], ['/talks', 'talks'], ['/resume', 'resume'], ['https://melsumner.github.io', 'blog']]) {
     assert.ok(html.includes(`href="${path}">${label}</a>`), `${file} is missing the ${label} navigation link`);
   }
   console.log(`Checked ${file}`);
