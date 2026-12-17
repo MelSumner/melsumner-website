@@ -19,6 +19,13 @@ for (const [file, title, heading, content] of pages) {
   for (const text of ['Skip to main content', 'id="main"', ...content]) {
     assert.ok(html.includes(text), `${file} is missing ${text}`);
   }
+  if (file === 'index.html') {
+    assert.match(
+      html.replace(/<[^>]*>/g, ''),
+      /I also really like to\s+build mechanical keyboards\./,
+      'home page keyboard sentence is missing a space before the link',
+    );
+  }
   for (const [path, label] of [['/', 'Home'], ['/projects', 'Projects'], ['/talks', 'Talks'], ['/resume', 'Resume']]) {
     assert.ok(html.includes(`href="${path}">${label}</a>`), `${file} is missing the ${label} navigation link`);
   }
